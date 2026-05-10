@@ -1,0 +1,199 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>ShopFast — Product Listing</title>
+    <meta name="description" content="Browse 100+ products across categories. Filter, sort and shop with ShopFast — a clean e-commerce product listing interface." />
+    <meta name="author" content="Pratham Bhardwaj" />
+    <meta property="og:title" content="ShopFast — Product Listing" />
+    <meta property="og:description" content="Browse 100+ products across categories — smartphones, laptops, and more." />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Space+Grotesk:wght@700;800&display=swap" rel="stylesheet" />
+    <link rel="stylesheet" href="style.css" />
+  </head>
+  <body>
+
+    <!-- HEADER / NAV -->
+    <header class="header">
+      <div class="header-inner">
+        <div class="logo">
+          <span class="logo-icon">⚡</span>
+          <span class="logo-text">ShopFast</span>
+        </div>
+        <div class="cart-area">
+          <button class="cart-btn" id="cartBtn" aria-label="View cart">
+            🛒 <span class="cart-badge" id="cartBadge">0</span>
+          </button>
+        </div>
+      </div>
+    </header>
+
+    <!-- HERO BANNER -->
+    <section class="hero-banner">
+      <div class="hero-banner-inner">
+        <p class="hero-eyebrow">🛍️ New Arrivals · Up to 18% Off</p>
+        <h1 class="hero-title">Products You'll <span class="highlight">Love</span></h1>
+        <p class="hero-sub">Discover 100+ products handpicked across top categories.</p>
+      </div>
+    </section>
+
+    <!-- CONTROLS BAR -->
+    <div class="controls-bar" id="controlsBar">
+      <div class="controls-inner">
+
+        <!-- Search -->
+        <div class="search-wrap">
+          <span class="s-icon">
+            <svg width="16" height="16" viewBox="0 0 20 20" fill="none"><circle cx="8.5" cy="8.5" r="5.5" stroke="currentColor" stroke-width="1.8"/><path d="M13 13L17 17" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg>
+          </span>
+          <input id="searchInput" type="text" class="search-input" placeholder="Search products…" autocomplete="off" />
+          <button id="clearSearch" class="s-clear" style="display:none">✕</button>
+        </div>
+
+        <!-- Category filter -->
+        <select id="categorySelect" class="select-ctrl">
+          <option value="all">All Categories</option>
+        </select>
+
+        <!-- Sort -->
+        <select id="sortSelect" class="select-ctrl">
+          <option value="default">Default</option>
+          <option value="price-asc">Price: Low → High</option>
+          <option value="price-desc">Price: High → Low</option>
+          <option value="rating-desc">Top Rated</option>
+          <option value="discount-desc">Best Discount</option>
+          <option value="name-asc">Name A → Z</option>
+        </select>
+
+        <!-- View toggle -->
+        <div class="view-toggle">
+          <button class="vbtn active" id="btnGrid" title="Grid">
+            <svg width="15" height="15" viewBox="0 0 15 15" fill="none"><rect x=".5" y=".5" width="5.5" height="5.5" rx="1" fill="currentColor"/><rect x="9" y=".5" width="5.5" height="5.5" rx="1" fill="currentColor"/><rect x=".5" y="9" width="5.5" height="5.5" rx="1" fill="currentColor"/><rect x="9" y="9" width="5.5" height="5.5" rx="1" fill="currentColor"/></svg>
+          </button>
+          <button class="vbtn" id="btnList" title="List">
+            <svg width="15" height="15" viewBox="0 0 15 15" fill="none"><rect x=".5" y="1" width="14" height="2.5" rx="1" fill="currentColor"/><rect x=".5" y="6.25" width="14" height="2.5" rx="1" fill="currentColor"/><rect x=".5" y="11.5" width="14" height="2.5" rx="1" fill="currentColor"/></svg>
+          </button>
+        </div>
+      </div>
+
+      <!-- Category pills (dynamic) -->
+      <div class="cat-pills" id="catPills">
+        <button class="cat-pill active" id="pillAll" data-cat="all">All</button>
+      </div>
+    </div>
+
+    <!-- MAIN -->
+    <main class="main" id="mainContent">
+
+      <!-- Results label -->
+      <div class="results-row">
+        <span class="results-label" id="resultsLabel">Loading…</span>
+      </div>
+
+      <!-- Skeleton -->
+      <div class="sk-grid" id="skGrid">
+        <div class="sk-card"></div><div class="sk-card"></div>
+        <div class="sk-card"></div><div class="sk-card"></div>
+        <div class="sk-card"></div><div class="sk-card"></div>
+        <div class="sk-card"></div><div class="sk-card"></div>
+      </div>
+
+      <!-- Products Grid -->
+      <div class="products-grid" id="productsGrid" style="display:none"></div>
+
+      <!-- Empty -->
+      <div class="empty-state" id="emptyState" style="display:none">
+        <div class="state-icon">📦</div>
+        <h3>No products found</h3>
+        <p>Try adjusting your search or filters.</p>
+        <button class="btn-reset" id="resetBtn">Reset Filters</button>
+      </div>
+
+      <!-- Error -->
+      <div class="error-state" id="errorState" style="display:none">
+        <div class="state-icon">⚠️</div>
+        <h3>Something went wrong</h3>
+        <p id="errorMsg">Failed to load products.</p>
+        <button class="btn-reset" id="retryBtn">Retry</button>
+      </div>
+
+      <!-- Pagination -->
+      <nav class="pagination" id="pagination" style="display:none">
+        <button class="pg-btn" id="prevBtn" disabled>← Prev</button>
+        <div class="pg-nums" id="pgNums"></div>
+        <button class="pg-btn" id="nextBtn">Next →</button>
+      </nav>
+    </main>
+
+    <!-- PRODUCT MODAL -->
+    <div class="modal-overlay" id="modalOverlay" style="display:none" role="dialog" aria-modal="true">
+      <div class="modal" id="modal">
+        <button class="modal-close" id="modalClose" aria-label="Close">✕</button>
+
+        <!-- Image gallery -->
+        <div class="modal-gallery">
+          <img id="modalMainImg" src="" alt="" class="modal-main-img" />
+          <div class="modal-thumbs" id="modalThumbs"></div>
+        </div>
+
+        <!-- Modal info -->
+        <div class="modal-info">
+          <span class="modal-cat" id="modalCat"></span>
+          <h2 class="modal-title" id="modalTitle"></h2>
+          <div class="modal-rating-row">
+            <span class="stars" id="modalStars"></span>
+            <span class="rating-val" id="modalRating"></span>
+          </div>
+          <p class="modal-desc" id="modalDesc"></p>
+
+          <div class="modal-price-row">
+            <span class="modal-price" id="modalPrice"></span>
+            <span class="modal-original" id="modalOriginal"></span>
+            <span class="modal-discount" id="modalDiscount"></span>
+          </div>
+
+          <div class="modal-meta">
+            <div class="meta-item"><span class="meta-key">Brand</span><span id="modalBrand"></span></div>
+            <div class="meta-item"><span class="meta-key">Stock</span><span id="modalStock"></span></div>
+          </div>
+
+          <div class="modal-actions">
+            <button class="btn-cart" id="modalAddCart">🛒 Add to Cart</button>
+            <button class="btn-wishlist" id="modalWishlist">♡</button>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- CART DRAWER -->
+    <div class="cart-overlay" id="cartOverlay" style="display:none"></div>
+    <aside class="cart-drawer" id="cartDrawer">
+      <div class="cart-header">
+        <h3>Your Cart 🛒</h3>
+        <button class="cart-close" id="cartClose">✕</button>
+      </div>
+      <div class="cart-items" id="cartItems"></div>
+      <div class="cart-footer" id="cartFooter" style="display:none">
+        <div class="cart-total">Total: <strong id="cartTotal">$0</strong></div>
+        <button class="btn-checkout" id="checkoutBtn">Checkout →</button>
+      </div>
+      <div class="cart-empty" id="cartEmpty">
+        <span>🛒</span>
+        <p>Your cart is empty</p>
+      </div>
+    </aside>
+
+    <!-- TOAST -->
+    <div class="toast" id="toast" role="status"></div>
+
+    <!-- FOOTER -->
+    <footer class="footer">
+      <p>Built by <a href="https://prathamdev.in" target="_blank" rel="noopener" id="authorLink">Pratham Bhardwaj</a> · ChaiCode Web Dev Cohort 2026</p>
+      <p class="footer-api">Powered by <a href="https://freeapi.app" target="_blank" rel="noopener" id="apiLink">FreeAPI.app</a></p>
+    </footer>
+
+    <script src="app.js"></script>
+  </body>
+</html>
